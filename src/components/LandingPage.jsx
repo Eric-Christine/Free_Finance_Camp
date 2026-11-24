@@ -307,13 +307,15 @@ export default function LandingPage() {
                         </p>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '1.25rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '1.25rem' }}>
                         {curriculum.map((module, index) => (
                             <ModulePreview
                                 key={module.id}
+                                id={module.id}
                                 num={index + 1}
                                 title={module.title}
                                 desc={module.description}
+                                lessonCount={module.lessons.length}
                             />
                         ))}
                     </div>
@@ -406,42 +408,20 @@ function FeatureCard({ iconLetter, title, description }) {
     );
 }
 
-function ModulePreview({ num, title, desc }) {
+function ModulePreview({ id, num, title, desc, lessonCount }) {
     return (
-        <div style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '1.25rem',
-            padding: '1.5rem',
-            backgroundColor: 'var(--bg-main)',
-            borderRadius: '12px',
-            border: '1px solid var(--border)',
-            transition: 'border-color 0.2s'
-        }}
-            onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--primary)'}
-            onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
-        >
-            <div style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '8px',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: '700',
-                fontSize: '0.85rem',
-                color: 'var(--text-muted)',
-                flexShrink: 0,
-                border: '1px solid var(--border)'
-            }}>
+        <Link to={`/curriculum/${id}`} className="curriculum-module-card">
+            <div className="curriculum-module-badge">
                 {num.toString().padStart(2, '0')}
             </div>
-            <div>
+            <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: '600', color: 'var(--text-main)', marginBottom: '0.25rem', fontSize: '1.05rem' }}>{title}</div>
                 <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: '1.5' }}>{desc}</div>
+                <div className="curriculum-module-meta">
+                    {lessonCount} {lessonCount === 1 ? 'lesson' : 'lessons'} <span className="curriculum-module-arrow" aria-hidden="true">→</span>
+                </div>
             </div>
-        </div>
+        </Link>
     );
 }
 

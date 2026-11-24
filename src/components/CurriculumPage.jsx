@@ -16,6 +16,7 @@ export default function CurriculumPage() {
                 '@type': 'Course',
                 name: module.title,
                 description: module.description,
+                url: `https://freefinancecamp.com/curriculum/${module.id}`,
                 provider: {
                     '@type': 'EducationalOrganization',
                     name: 'Free Finance Camp',
@@ -52,12 +53,18 @@ export default function CurriculumPage() {
                 {curriculum.map((module, idx) => (
                     <article key={module.id} style={{ border: '1px solid var(--border)', borderRadius: '12px', padding: '1rem 1.25rem' }}>
                         <h2 style={{ fontSize: '1.15rem', marginBottom: '0.25rem' }}>
-                            Module {idx + 1}: {module.title}
+                            <Link to={`/curriculum/${module.id}`} className="curriculum-inline-link">
+                                Module {idx + 1}: {module.title}
+                            </Link>
                         </h2>
                         <p style={{ color: 'var(--text-muted)', marginBottom: '0.75rem' }}>{module.description}</p>
                         <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-muted)' }}>
                             {module.lessons.map((lesson) => (
-                                <li key={lesson.id} style={{ marginBottom: '0.35rem' }}>{lesson.title}</li>
+                                <li key={lesson.id} style={{ marginBottom: '0.35rem' }}>
+                                    <Link to={`/lesson/${lesson.id}`} className="curriculum-inline-link">
+                                        {lesson.title}
+                                    </Link>
+                                </li>
                             ))}
                         </ul>
                     </article>

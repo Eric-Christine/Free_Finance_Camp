@@ -71,7 +71,7 @@ export default function LessonPreviewPage() {
             isPartOf: {
                 '@type': 'Course',
                 name: lesson.moduleTitle,
-                url: 'https://freefinancecamp.com/curriculum'
+                url: `https://freefinancecamp.com/curriculum/${lesson.moduleId}`
             },
             provider: {
                 '@type': 'EducationalOrganization',
@@ -102,7 +102,7 @@ export default function LessonPreviewPage() {
             <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <Link to="/lessons" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>← All lessons</Link>
                 <span style={{ color: 'var(--text-muted)' }}>/</span>
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{lesson.moduleTitle}</span>
+                <Link to={`/curriculum/${lesson.moduleId}`} style={{ color: 'var(--text-muted)', fontSize: '0.88rem' }}>{lesson.moduleTitle}</Link>
             </div>
 
             <h1 style={{ marginTop: '1rem', marginBottom: '0.6rem', fontSize: '2rem' }}>{lesson.title}</h1>

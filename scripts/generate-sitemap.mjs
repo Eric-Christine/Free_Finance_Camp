@@ -39,6 +39,12 @@ const staticPages = [
     { path: '/tools', changefreq: 'weekly', priority: 0.8 }
 ];
 
+const modulePages = curriculum.map((module) => ({
+    path: `/curriculum/${module.id}`,
+    changefreq: 'monthly',
+    priority: 0.8
+}));
+
 const lessonPages = curriculum.flatMap((module) =>
     module.lessons.map((lesson) => ({
         path: `/lesson/${lesson.id}`,
@@ -53,7 +59,7 @@ const toolPages = FREE_TOOLS.map((widgetId) => ({
     priority: 0.8
 }));
 
-const allPages = [...staticPages, ...toolPages, ...lessonPages];
+const allPages = [...staticPages, ...modulePages, ...toolPages, ...lessonPages];
 const urlEntries = allPages.map((page) => buildUrlXml({
     loc: `${BASE_URL}${page.path}`,
     changefreq: page.changefreq,
