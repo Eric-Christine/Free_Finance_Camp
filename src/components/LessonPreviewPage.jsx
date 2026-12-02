@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import SEO from './SEO';
 import SiteFooter from './SiteFooter';
+import { LessonCallout, isCalloutParagraph, renderInlineText } from './LessonText';
 import { curriculum } from '../data/curriculum';
 
 function flattenLessons() {
@@ -26,15 +27,13 @@ function splitContent(lesson) {
 }
 
 function renderParagraph(paragraph, idx) {
-    const parts = paragraph.split(/(\*\*.*?\*\*)/g);
+    if (isCalloutParagraph(paragraph)) {
+        return <LessonCallout key={idx} paragraph={paragraph} />;
+    }
+
     return (
         <p key={idx} style={{ marginBottom: paragraph === '' ? '0.5rem' : '1rem', color: 'var(--text-light)', lineHeight: '1.7' }}>
-            {parts.map((part, i) => {
-                if (part.startsWith('**') && part.endsWith('**')) {
-                    return <strong key={i}>{part.slice(2, -2)}</strong>;
-                }
-                return <span key={i}>{part}</span>;
-            })}
+            {renderInlineText(paragraph)}
         </p>
     );
 }

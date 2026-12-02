@@ -13,9 +13,10 @@ export default function InteractiveToolPlayer() {
     const metadata = Object.hasOwn(FREE_TOOL_METADATA, widgetId) ? FREE_TOOL_METADATA[widgetId] : null;
     const WidgetComponent = Object.hasOwn(WIDGET_COMPONENTS, widgetId) ? WIDGET_COMPONENTS[widgetId] : null;
 
-    const relatedLesson = curriculum
-        .flatMap((module) => module.lessons)
-        .find((lesson) => lesson.widget === widgetId);
+    const allLessons = curriculum.flatMap((module) => module.lessons);
+    const embeddingLesson = allLessons.find((lesson) => lesson.widget === widgetId);
+    const relatedLesson = embeddingLesson
+        || allLessons.find((lesson) => lesson.id === metadata?.lessonIds?.[0]);
 
     if (!WidgetComponent) {
         return <NotFoundPage />;
@@ -56,9 +57,9 @@ export default function InteractiveToolPlayer() {
                 )}
             </div>
 
-            {relatedLesson?.description && (
+            {embeddingLesson?.description && (
                 <p style={{ color: 'var(--text-muted)', marginBottom: '0.9rem', fontSize: '0.9rem' }}>
-                    {relatedLesson.description}
+                    {embeddingLesson.description}
                 </p>
             )}
 

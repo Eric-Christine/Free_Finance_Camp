@@ -8,6 +8,7 @@ Allow: /tools/EmployerMatchCalculator$
 Allow: /tools/SavingsRateCalculator$
 Allow: /tools/CoastFireCalculator$
 Allow: /tools/FourOhOneKCalculator$
+Allow: /tools/PaycheckInflationCalculator$
 Disallow: /login
 Disallow: /map
 Disallow: /learn/

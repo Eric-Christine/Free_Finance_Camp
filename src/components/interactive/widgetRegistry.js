@@ -18,5 +18,6 @@ export const WIDGET_COMPONENTS = {
     MoneyMultiplier: lazy(() => import('./MoneyMultiplier')),
     SavingsRateCalculator: lazy(() => import('./SavingsRateCalculator')),
     CoastFireCalculator: lazy(() => import('./CoastFireCalculator')),
-    FourOhOneKCalculator: lazy(() => import('./FourOhOneKCalculator'))
+    FourOhOneKCalculator: lazy(() => import('./FourOhOneKCalculator')),
+    PaycheckInflationCalculator: lazy(() => import('./PaycheckInflationCalculator'))
 };

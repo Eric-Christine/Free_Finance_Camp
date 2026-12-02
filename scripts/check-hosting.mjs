@@ -6,6 +6,7 @@ for (const [path, status, title] of [
     ['/', 200, 'Free'],
     ['/tools/CoastFireCalculator', 200, 'Coast FIRE Calculator'],
     ['/tools/FourOhOneKCalculator', 200, '401(k) Contribution Calculator'],
+    ['/tools/PaycheckInflationCalculator', 200, 'Salary Inflation Calculator'],
     ['/lesson/lesson-1-1', 200, 'Free Finance Camp'],
     ['/missing-audit-page', 404, 'Page Not Found'],
     ['/tools/missing-audit-tool', 404, 'Page Not Found'],

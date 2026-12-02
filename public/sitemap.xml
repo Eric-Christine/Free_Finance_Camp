@@ -211,6 +211,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://freefinancecamp.com/tools/PaycheckInflationCalculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://freefinancecamp.com/lesson/lesson-1-0</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

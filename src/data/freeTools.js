@@ -7,9 +7,11 @@ export const FREE_TOOLS = [
     'EmployerMatchCalculator',
     'SavingsRateCalculator',
     'CoastFireCalculator',
-    'FourOhOneKCalculator'
+    'FourOhOneKCalculator',
+    'PaycheckInflationCalculator'
 ];
 
+// Optional `lessonIds` link a tool that no lesson embeds as its widget to related lessons.
 export const FREE_TOOL_METADATA = {
     "CompoundInterest": {
         "title": "Compound Interest Calculator",
@@ -38,5 +40,10 @@ export const FREE_TOOL_METADATA = {
     "FourOhOneKCalculator": {
         "title": "401(k) Contribution Calculator",
         "description": "Explore 401(k) contributions, employer matching, and retirement savings with our free 401k calculator."
+    },
+    "PaycheckInflationCalculator": {
+        "title": "Salary Inflation Calculator",
+        "description": "See what a salary from any year since 1970 is worth in today's dollars, and whether your paycheck has kept up with inflation.",
+        "lessonIds": ["lesson-1-3", "lesson-12-6"]
     }
 };

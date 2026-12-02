@@ -264,6 +264,18 @@ export const curriculum = [
                         ]
                     },
                     {
+                        title: 'Check Your Own Paycheck',
+                        content: [
+                            "The chart shows the national picture. Your own raises tell the personal story.",
+                            "",
+                            "Take a past salary, like your first full-time job or what you earned five years ago, and convert it to **today's dollars**.",
+                            "",
+                            "If your current pay is below that number, you got a raise on paper but a pay cut in buying power.",
+                            "",
+                            "[Try the Salary Inflation Calculator](/tools/PaycheckInflationCalculator)"
+                        ]
+                    },
+                    {
                         title: 'Idle Cash Loses Value',
                         content: [
                             "Holding cash in a checking account is useful for bills and emergencies.",
@@ -2784,6 +2796,16 @@ export const curriculum = [
                             "• **Withhold too much:** You get a big refund. Feels great, but it means you gave the government an **interest-free loan** all year.",
                             "",
                             "A big refund isn't a bonus. It's your own money coming back late."
+                        ]
+                    },
+                    {
+                        title: 'Is Your Raise Beating Inflation?',
+                        content: [
+                            "Gross pay is only half the story. A 3% raise in a year when prices rose 4% is a pay cut you never agreed to.",
+                            "",
+                            "Once a year, compare your current salary with what your old salary is worth after inflation. If you're behind, that number is useful evidence in your next raise conversation.",
+                            "",
+                            "[Check whether your paycheck kept up with inflation](/tools/PaycheckInflationCalculator)"
                         ]
                     },
                     {

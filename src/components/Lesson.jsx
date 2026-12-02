@@ -5,6 +5,7 @@ import { useProgress } from '../context/ProgressContext';
 import { WIDGET_COMPONENTS } from './interactive/widgetRegistry';
 import Quiz from './Quiz';
 import SEO from './SEO';
+import { LessonCallout, isCalloutParagraph, renderInlineText } from './LessonText';
 
 const STORY_PROFILES = [
   { character: 'Maya', context: 'a first-generation college grad' },
@@ -178,7 +179,10 @@ export default function Lesson() {
 
             const renderContent = (contentArray) => {
               return contentArray.map((paragraph, idx) => {
-                const parts = paragraph.split(/(\*\*.*?\*\*)/g);
+                // Open links in a new tab so learners keep their place in the lesson.
+                if (isCalloutParagraph(paragraph)) {
+                  return <LessonCallout key={idx} paragraph={paragraph} openInNewTab />;
+                }
                 return (
                   <p key={idx} style={{
                     marginBottom: paragraph === '' ? '0.5rem' : '1rem',
@@ -186,12 +190,7 @@ export default function Lesson() {
                     color: paragraph.startsWith('Helpful note') ? 'var(--primary)' : 'inherit',
                     paddingLeft: paragraph.startsWith('•') ? '0.5rem' : '0'
                   }}>
-                    {parts.map((part, i) => {
-                      if (part.startsWith('**') && part.endsWith('**')) {
-                        return <strong key={i}>{part.slice(2, -2)}</strong>;
-                      }
-                      return <span key={i}>{part}</span>;
-                    })}
+                    {renderInlineText(paragraph, { openInNewTab: true })}
                   </p>
                 );
               });

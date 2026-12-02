@@ -33,6 +33,23 @@ export default function InteractiveToolsPage() {
             }
         }
 
+        // Free tools that no lesson embeds still get a card, linked to their related lessons.
+        for (const widgetId of FREE_TOOLS) {
+            const metadata = FREE_TOOL_METADATA[widgetId];
+            if (byWidget.has(widgetId) || !metadata?.lessonIds?.length) continue;
+
+            const relatedModules = curriculum.filter((module) =>
+                module.lessons.some((lesson) => metadata.lessonIds.includes(lesson.id))
+            );
+            byWidget.set(widgetId, {
+                widgetId,
+                title: metadata.title,
+                description: metadata.description,
+                modules: relatedModules.map((module) => module.title),
+                sampleLessonId: metadata.lessonIds[0]
+            });
+        }
+
         const all = Array.from(byWidget.values());
         const feat = all.filter((t) => FREE_TOOLS.includes(t.widgetId));
         const lock = all.filter((t) => !FREE_TOOLS.includes(t.widgetId)).sort((a, b) => a.title.localeCompare(b.title));
